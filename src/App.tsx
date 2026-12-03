@@ -7,6 +7,8 @@ import { Marquee } from "./components/Marquee";
 import { CurtainReveal } from "./components/CurtainReveal";
 import { HorizontalProjects } from "./components/HorizontalProjects";
 import { MenuOverlay } from "./components/MenuOverlay";
+import { ImpactCounters } from "./components/ImpactCounters";
+import { Footer } from "./components/Footer";
 
 export default function App() {
   useLenisScroll();
@@ -26,6 +28,10 @@ export default function App() {
       </CurtainReveal>
       <Marquee />
       <HorizontalProjects />
+      <CurtainReveal>
+        <ImpactCounters />
+      </CurtainReveal>
+      <Footer />
     </div>
   );
 }
