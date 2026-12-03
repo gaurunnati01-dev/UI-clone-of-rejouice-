@@ -2,6 +2,7 @@ import { useLenisScroll } from "./hooks/useLenis";
 import { CustomCursor } from "./components/CustomCursor";
 import { Hero } from "./components/Hero";
 import { TextReveal } from "./components/TextReveal";
+import { Marquee } from "./components/Marquee";
 
 export default function App() {
   useLenisScroll();
@@ -15,6 +16,7 @@ export default function App() {
         subline="Paris & San Diego"
         headline="We are a digital brand accelerator. We design and build market-defining digital products through precision motion, editorial typography, and interactive engineering."
       />
+      <Marquee />
     </div>
   );
 }
