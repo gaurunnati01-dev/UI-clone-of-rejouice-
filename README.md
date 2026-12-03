@@ -1,5 +1,7 @@
 # REJOUICE® — Interaction & Motion Clone
 
+**Live Demo:** [https://rejouice-six.vercel.app](https://rejouice-six.vercel.app)
+
 This project is an engineering rebuild of the signature motion and editorial interaction language of [rejouice.com](https://rejouice.com/) (originally created by Studio Freight). Instead of copying proprietary brand media, the repository focuses strictly on reproducing Rejouice's core scroll choreography, cursor physics, and typography scale from scratch using free, MIT/open-source libraries. Each interaction was built and committed atomically with reasoning-driven commit history to document architectural trade-offs and payload optimizations.
 
 ## Stack
