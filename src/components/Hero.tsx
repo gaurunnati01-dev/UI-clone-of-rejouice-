@@ -16,7 +16,7 @@ export function Hero({ onOpenMenu }: { onOpenMenu?: () => void }) {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-[#0e0e0e]" />
 
