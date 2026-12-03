@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLenisScroll } from "./hooks/useLenis";
 import { CustomCursor } from "./components/CustomCursor";
 import { Hero } from "./components/Hero";
@@ -5,14 +6,17 @@ import { TextReveal } from "./components/TextReveal";
 import { Marquee } from "./components/Marquee";
 import { CurtainReveal } from "./components/CurtainReveal";
 import { HorizontalProjects } from "./components/HorizontalProjects";
+import { MenuOverlay } from "./components/MenuOverlay";
 
 export default function App() {
   useLenisScroll();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0e0e0e] text-[#faf9f6]">
+    <div id="top" className="min-h-screen bg-[#0e0e0e] text-[#faf9f6]">
       <CustomCursor />
-      <Hero />
+      <MenuOverlay isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+      <Hero onOpenMenu={() => setMenuOpen(true)} />
       <CurtainReveal>
         <TextReveal
           eyebrow="Tomorrow's Brands, Today™"
