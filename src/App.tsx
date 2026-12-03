@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { TextReveal } from "./components/TextReveal";
 import { Marquee } from "./components/Marquee";
 import { CurtainReveal } from "./components/CurtainReveal";
+import { HorizontalProjects } from "./components/HorizontalProjects";
 
 export default function App() {
   useLenisScroll();
@@ -20,6 +21,7 @@ export default function App() {
         />
       </CurtainReveal>
       <Marquee />
+      <HorizontalProjects />
     </div>
   );
 }
