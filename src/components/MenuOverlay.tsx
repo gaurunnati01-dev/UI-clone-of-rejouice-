@@ -65,7 +65,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Navigation Menu"
-      className="fixed inset-0 z-40 flex flex-col justify-between bg-[#ff5f38] text-[#0e0e0e] px-6 py-7 md:px-12 md:py-9"
+      className="fixed inset-0 z-40 flex flex-col justify-between bg-[#ff5f38] text-[#0e0e0e] px-5 py-6 sm:px-8 sm:py-8 md:px-12 md:py-9"
     >
       <div className="flex items-center justify-between text-sm md:text-base font-medium">
         <span className="mix-blend-difference text-[#faf9f6]">rejouice®</span>
@@ -88,7 +88,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               }}
               href={item.href}
               onClick={onClose}
-              className="inline-block text-5xl sm:text-7xl md:text-8xl font-medium tracking-[-0.03em] hover:translate-x-4 hover:mix-blend-difference transition-transform duration-300"
+              className="inline-block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-[-0.03em] hover:translate-x-4 hover:mix-blend-difference transition-transform duration-300"
             >
               {item.label}
             </a>

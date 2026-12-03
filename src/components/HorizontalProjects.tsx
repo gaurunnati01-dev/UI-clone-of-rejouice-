@@ -37,7 +37,7 @@ const PROJECTS = [
 
 /**
  * Pins the project showcase section and translates a horizontal card track
- * proportional to vertical scroll distance via GSAP ScrollTrigger.
+ * proportional to vertical scroll distance via GSAP ScrollTrigger across all viewports.
  */
 export function HorizontalProjects() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -49,7 +49,8 @@ export function HorizontalProjects() {
     if (!section || !track) return;
 
     const ctx = gsap.context(() => {
-      const getTravel = () => Math.max(0, track.scrollWidth - window.innerWidth + 96);
+      const getTravel = () =>
+        Math.max(0, track.scrollWidth - section.clientWidth + 48);
 
       gsap.to(track, {
         x: () => -getTravel(),
@@ -58,27 +59,33 @@ export function HorizontalProjects() {
           trigger: section,
           pin: true,
           scrub: 1,
-          end: () => `+=${Math.max(800, getTravel())}`,
+          end: () => `+=${Math.max(600, getTravel())}`,
           invalidateOnRefresh: true,
         },
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      ctx.revert();
+    };
   }, []);
 
   return (
     <section
       id="work"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#0e0e0e] text-[#faf9f6] py-20 md:py-24"
+      className="relative overflow-hidden bg-[#0e0e0e] text-[#faf9f6] py-16 sm:py-20 md:py-24"
     >
-      <div className="px-6 md:px-12 mb-10 flex items-end justify-between border-b border-white/15 pb-5">
+      <div className="px-5 sm:px-8 md:px-12 mb-8 sm:mb-10 flex items-end justify-between border-b border-white/15 pb-5">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-[#ff5f38]">
             Selected Work
           </p>
-          <h2 className="mt-2 text-3xl sm:text-5xl font-normal tracking-tight">
+          <h2 className="mt-2 text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight">
             Transforming Visions into Brands
           </h2>
         </div>
@@ -89,13 +96,13 @@ export function HorizontalProjects() {
 
       <div
         ref={trackRef}
-        className="flex gap-6 md:gap-10 px-6 md:px-12 w-max will-change-transform"
+        className="flex gap-5 sm:gap-8 md:gap-10 px-5 sm:px-8 md:px-12 w-max will-change-transform"
       >
         {PROJECTS.map((item) => (
           <article
             key={item.id}
             data-cursor="View"
-            className="group w-[82vw] sm:w-[60vw] md:w-[44vw] lg:w-[36vw] shrink-0"
+            className="group w-[82vw] sm:w-[60vw] md:w-[44vw] lg:w-[34vw] shrink-0"
           >
             <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-neutral-900 border border-white/10">
               <img
@@ -105,18 +112,18 @@ export function HorizontalProjects() {
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <span className="absolute top-4 left-4 text-xs font-mono tracking-widest text-white/80">
+              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 text-xs font-mono tracking-widest text-white/80">
                 {item.id}
               </span>
             </div>
 
-            <div className="mt-4 flex items-baseline justify-between gap-4">
-              <h3 className="text-xl md:text-2xl font-medium tracking-tight">
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-medium tracking-tight">
                 {item.title}
               </h3>
               <span className="text-xs text-white/55">{item.discipline}</span>
             </div>
-            <p className="mt-1.5 text-sm text-white/70">{item.summary}</p>
+            <p className="mt-1.5 text-xs sm:text-sm text-white/70">{item.summary}</p>
           </article>
         ))}
       </div>
